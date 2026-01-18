@@ -1,0 +1,180 @@
+/* Importar tokens do design system primeiro */
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   RESET E BASE
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+  width: 100%;
+  overflow-x: hidden; /* Prevenir overflow horizontal */
+}
+
+/* ============================================
+   UTILITÁRIOS GLOBAIS
+   ============================================ */
+
+/* Garantir que containers principais sejam fluidos */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Prevenir overflow horizontal */
+.container {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Containers com limite de leitura (desktop) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1600px;
+  }
+}
+
+/* ============================================
+   TIPOGRAFIA RESPONSIVA
+   ============================================ */
+
+/* Mobile: reduzir ~15% dos tamanhos base */
+h1 {
+  font-size: calc(var(--font-size-3xl) * 0.85);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+h2 {
+  font-size: calc(var(--font-size-2xl) * 0.85);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+h3 {
+  font-size: calc(var(--font-size-xl) * 0.85);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+}
+
+/* Evolução progressiva por breakpoint */
+@media (min-width: 768px) {
+  h1 {
+    font-size: var(--font-size-3xl);
+  }
+  h2 {
+    font-size: var(--font-size-2xl);
+  }
+  h3 {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@media (min-width: 1280px) {
+  h1 {
+    font-size: calc(var(--font-size-4xl) * 1.1);
+  }
+}
+
+/* ============================================
+   INTERAÇÕES TOUCH (Mobile)
+   ============================================ */
+
+/* Touch targets mínimos */
+button,
+a,
+input[type="checkbox"],
+input[type="radio"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Espaçamento entre elementos clicáveis */
+button + button,
+a + a {
+  margin-left: var(--spacing-sm);
+}
+
+/* Inputs no mobile - prevenir zoom iOS */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px !important; /* Evita zoom automático no iOS */
+    min-height: 48px;
+  }
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+/* Focus visível */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Reduzir animações para usuários que preferem */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR CUSTOMIZADA (opcional)
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
